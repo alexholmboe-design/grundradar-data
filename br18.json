@@ -1,0 +1,127 @@
+{
+  "_kommentar": "Bygningsreglementet (BR18) – kun tal fundet i kilden på bygningsreglementet.dk (læst 28. november 2026, 'Aktuelt'). Hver regel har § og side. Bruges af 05_beregn.py (reserve-bebyggelsesprocent), 08_eksport_web.py/Din grund og 09_rapport.py (modulet Småbygninger og tilbygning).",
+  "laest": "2026-11-28",
+  "kilde_navn": "Bygningsreglementet (BR18)",
+  "sider": {
+    "byggeret": "https://www.bygningsreglementet.dk/tekniske-bestemmelser/08/krav/168_186/",
+    "undtagelser": "https://www.bygningsreglementet.dk/administrative-bestemmelser/krav/4_6/",
+    "beregning": "https://www.bygningsreglementet.dk/ovrige-bestemmelser/23/krav/"
+  },
+  "bebyggelsesprocent": {
+    "paragraf": "§ 170, stk. 2",
+    "side": "byggeret",
+    "forklaring": "Kommunen kan ikke nægte byggeri, når bebyggelsesprocenten ikke overstiger:",
+    "efter_boligtype": {
+      "etage": {
+        "pct": 45,
+        "nr": 5,
+        "tekst": "anden bebyggelse, herunder etageboligbyggeri i et område, der ikke er udlagt hertil (forsigtigt valg: 60 % efter nr. 1 gælder kun, hvor området er udlagt til etageboliger – det ved vi ikke)"
+      },
+      "taet_lav": {
+        "pct": 40,
+        "nr": 2,
+        "tekst": "sammenbyggede enfamiliehuse (dobbelt-, række- og kædehuse og lignende tæt/lav bebyggelse)"
+      },
+      "aaben_lav": {
+        "pct": 30,
+        "nr": 3,
+        "tekst": "fritliggende en- og tofamiliehuse i parcelhusområde"
+      }
+    }
+  },
+  "hoejde_etager": {
+    "paragraf": "§ 176",
+    "side": "byggeret",
+    "etager": 2,
+    "hoejde_m": 8.5,
+    "tekst": "Kommunen kan ikke nægte byggeri i højst 2 etager, hvor ingen del af ydervæg eller tag er over 8,5 m over terræn."
+  },
+  "afstand": {
+    "paragraf": "§ 177",
+    "side": "byggeret",
+    "skel_m": 2.5,
+    "vej_m": 2.5,
+    "faktor": 1.4,
+    "tekst": "For fritliggende enfamiliehuse: mindst 2,5 m til skel mod nabo, sti og vej, og ingen del af huset højere end 1,4 × afstanden til naboskel og sti."
+  },
+  "smaabygninger": [
+    {
+      "emne": "Uden byggetilladelse",
+      "paragraf": "§ 5, stk. 1, nr. 1",
+      "side": "undtagelser",
+      "tekst": "Garager og carporte (der ikke er bygget sammen med huset), udhuse, drivhuse, overdækkede terrasser og lignende kræver ikke byggetilladelse, når de tilsammen er højst 50 m². De skal stadig overholde reglerne."
+    },
+    {
+      "emne": "Afstand til skel",
+      "paragraf": "§ 180 og § 177",
+      "side": "byggeret",
+      "tekst": "Som udgangspunkt mindst 2,5 m til skel og vej – og ikke højere end 1,4 × afstanden til naboskel."
+    },
+    {
+      "emne": "Tæt på skel",
+      "paragraf": "§ 181",
+      "side": "byggeret",
+      "tekst": "Nærmere skel end 2,5 m: højst 2,5 m høj inden for 2,5 m fra skel og vej, højst 12 m samlet langs hvert naboskel, og ingen vinduer eller døre mod naboen."
+    },
+    {
+      "emne": "Tæller det med i etagearealet?",
+      "paragraf": "§ 455, stk. 4",
+      "side": "beregning",
+      "tekst": "Garager, carporte, udhuse, drivhuse og åbne overdækninger tæller kun med, når de tilsammen er over 50 m² pr. bolig (20 m² ved række- og kædehuse)."
+    },
+    {
+      "emne": "Tilbygning til huset",
+      "paragraf": "§ 5, stk. 1, nr. 3",
+      "side": "undtagelser",
+      "tekst": "Ombygninger uden byggetilladelse må ikke gøre etagearealet større. En tilbygning, der giver flere m², kræver derfor som udgangspunkt byggetilladelse."
+    }
+  ],
+  "lokalplan_note": "Lokalplanen og tinglyste servitutter kan have strengere regler end bygningsreglementet – tjek altid dem og spørg kommunen.",
+  "ikke_fundet": [
+    "En udtrykkelig regel i BR18 om, at lokalplanen går forud (står ikke i de læste afsnit)",
+    "Krav om anmeldelse af småbygninger",
+    "Starthøjden for 1,4-reglen"
+  ],
+  "kaelder": [
+    {
+      "emne": "Tæller kælderen i etagearealet?",
+      "paragraf": "§ 455, stk. 3, nr. 1",
+      "side": "beregning",
+      "tekst": "En kælder, hvor terrænet ligger mindre end 1,25 m under kælderloftet, medregnes ikke i etagearealet – den bruger altså ikke af byggeretten."
+    },
+    {
+      "emne": "Tæller kælderen som en etage?",
+      "paragraf": "§ 458",
+      "side": "beregning",
+      "tekst": "En kælder tæller med i etageantallet, når loftet ligger mere end 1,25 m over terræn."
+    }
+  ],
+  "sommerhus": {
+    "side": "byggeret",
+    "kilde_laest": "2026-12-14",
+    "pct": 15,
+    "pct_paragraf": "§ 170, stk. 2, nr. 4",
+    "pct_citat": "15 pct. for sommerhuse.",
+    "etager": 1,
+    "hoejde_m": 5.0,
+    "ydervaeg_m": 3.0,
+    "skel_m": 5.0,
+    "vej_m": 2.5,
+    "paragraf": "§ 178",
+    "citat": [
+      "Maksimalt en etage.",
+      "Maksimal højde for tag er 5,0 m.",
+      "Maksimal højde for ydervæg langs mindst en langside er 3,0 m.",
+      "Mindste afstand til skel mod nabo og sti er 5,0 m.",
+      "Mindste afstand mod vej på 2,5 m."
+    ],
+    "tekst": "Ved sommerhuse: højst 1 etage, tag højst 5,0 m, ydervæg højst 3,0 m langs mindst én langside, mindst 5,0 m til skel mod nabo og sti og 2,5 m mod vej.",
+    "smaa_paragraf": "§ 182–183",
+    "smaa_skel_m": 2.5,
+    "smaa_hoejde_m": 2.5,
+    "smaa_tekst": "Garage, carport, skur og lignende ved sommerhuse må ligge 2,5–5,0 m fra skel mod nabo og sti, hvis ingen del er over 2,5 m mod skel, siderne mod skel tilsammen er højst 12,0 m, og der ikke er vinduer eller døre mod skel.",
+    "min_grund_m2": 1200,
+    "min_grund_paragraf": "§ 173, stk. 1, nr. 2",
+    "min_grund_citat": "Mindst 1200 m² ved sommerhuse."
+  }
+}

@@ -1,0 +1,34 @@
+# Kortets data for hele landet (kort.py) – efter den daglige beregning. Bruger ingen hemmeligheder ud over GITHUB_TOKEN.
+name: Dagligt kort
+
+on:
+  workflow_run:
+    workflows: ["Daglig beregning"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: kort
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  kort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Pak beregningen ud
+        env:
+          KERNE_NOEGLE: ${{ secrets.KERNE_NOEGLE }}
+        run: python3 kerne.py
+      - name: Byg kortet
+        run: uv run --frozen python kort.py

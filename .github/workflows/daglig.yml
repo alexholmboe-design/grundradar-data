@@ -1,0 +1,105 @@
+# Daglig hentning af åbne ejendomsdata for alle kommuner (raa.py). Kører kun på tidsplan eller manuelt –
+# aldrig på pull requests, så hemmeligheden DATAFORDELER_API_KEY aldrig når fremmed kode.
+name: Daglig hentning
+
+on:
+  schedule:
+    - cron: "15 23 * * *"
+  workflow_dispatch:
+    inputs:
+      kommuner:
+        description: "Bestemte kommunekoder (mellemrum imellem) – tom = automatisk plan"
+        required: false
+      maade:
+        description: "fuld eller let (kun med bestemte kommuner)"
+        required: false
+        default: "fuld"
+
+concurrency:
+  group: raadata
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      antal: ${{ steps.p.outputs.antal }}
+    env:
+      DATAFORDELER_API_KEY: ${{ secrets.DATAFORDELER_API_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - id: p
+        name: Vælg kommuner
+        run: |
+          if [ -n "${{ github.event.inputs.kommuner }}" ]; then
+            python3 -c "import json,sys; k=sys.argv[1].split(); m=sys.argv[2]; print('matrix='+json.dumps({'include':[{'kode':x,'maade':m} for x in k]})); print(f'antal={len(k)}')" "${{ github.event.inputs.kommuner }}" "${{ github.event.inputs.maade }}" >> "$GITHUB_OUTPUT"
+          else
+            uv run --frozen python raa.py plan
+          fi
+
+  hent:
+    needs: plan
+    if: needs.plan.outputs.antal != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6   # 6 kommuner ad gangen – Datafordeleren tåler det (kald prøves igen ved 429)
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.kode }} (${{ matrix.maade }})
+    env:
+      DATAFORDELER_API_KEY: ${{ secrets.DATAFORDELER_API_KEY }}
+      # Plandata svarer ikke GitHubs maskiner – planerne hentes gennem grundradar.dk's server (kun med nøglen)
+      PLANDATA_PROXY_URL: https://api.grundradar.dk/api/plandata-wfs
+      PLANDATA_PROXY_NOEGLE: ${{ secrets.PLANDATA_PROXY_NOEGLE }}
+      # Energistyrelsens EMOData (energimærker) – kører om natten, som Energistyrelsen ønsker
+      EMO_BRUGER: ${{ secrets.EMO_BRUGER }}
+      EMO_KODE: ${{ secrets.EMO_KODE }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Hent og tjek
+        run: uv run --frozen python raa.py koer --kommune ${{ matrix.kode }} --maade ${{ matrix.maade }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: r-${{ matrix.kode }}
+          path: ud/r-${{ matrix.kode }}.*
+          retention-days: 2
+          compression-level: 0
+
+  udgiv:
+    needs: [plan, hent]
+    if: always() && needs.plan.outputs.antal != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: ud
+          pattern: r-*
+      - name: Læg nye pakker op
+        run: uv run --frozen python raa.py udgiv
+      # GitHub slår tidsplaner fra i offentlige repoer efter 60 dage uden commits – én lille commit om måneden
+      - name: Hold tidsplanen i gang
+        if: github.event_name == 'schedule'
+        run: |
+          sidst=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - sidst )) -gt $(( 25 * 86400 )) ]; then
+            date -u +%F > sidst_koert.txt
+            git add sidst_koert.txt
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Tidsplanen kører stadig ($(date -u +%F))"
+            git push -q
+          fi

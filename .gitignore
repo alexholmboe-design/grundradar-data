@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+ud/
+data/kommuner/
+data/*.gpkg
+data/*.csv
+data/*.txt
+!data/dagi_kommuner_250.gpkg
+logs/
+web/

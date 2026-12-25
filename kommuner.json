@@ -1,0 +1,998 @@
+{
+  "_kommentar": "Kommuner på siden. gratis=true: data ligger offentligt i web/data. gratis=false: data ligger KUN privat (Supabase-bucket 'kommuner') og hentes via Worker'en med aktivt abonnement. aktiv=false: vises ikke. Betalingsmuren er slået fra (BETALINGSMUR_AKTIV i worker/wrangler.toml). [TAG STILLING] pris og kommuner.",
+  "abonnement_pris_kr_md": 199,
+  "kommuner": {
+    "0223": {
+      "navn": "Hørsholm",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": "bom-post@horsholm.dk",
+      "bevaringsplaner": [
+        {
+          "plan": "143",
+          "navn": "Lokalplan 143 Bevaring i Hørsholm Kommune",
+          "pdf": "https://dokument.plandata.dk/20_1424137_1705058850942.pdf",
+          "liste_ord": "Adresseliste",
+          "tillaeg": "inkl. tillæg 2",
+          "udtaget": {
+            "Bukkeballevej 73": "Tillæg 2 til Lokalplan 143 (vedtaget 31. oktober 2022)"
+          }
+        }
+      ],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0219": {
+      "navn": "Hillerød",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0201": {
+      "navn": "Allerød",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0230": {
+      "navn": "Rudersdal",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0210": {
+      "navn": "Fredensborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0217": {
+      "navn": "Helsingør",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0173": {
+      "navn": "Lyngby-Taarbæk",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0157": {
+      "navn": "Gentofte",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0190": {
+      "navn": "Furesø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0159": {
+      "navn": "Gladsaxe",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0240": {
+      "navn": "Egedal",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0270": {
+      "navn": "Gribskov",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0250": {
+      "navn": "Frederikssund",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0260": {
+      "navn": "Halsnæs",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0151": {
+      "navn": "Ballerup",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0163": {
+      "navn": "Herlev",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0161": {
+      "navn": "Glostrup",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0175": {
+      "navn": "Rødovre",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0153": {
+      "navn": "Brøndby",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0165": {
+      "navn": "Albertslund",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0169": {
+      "navn": "Høje-Taastrup",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0167": {
+      "navn": "Hvidovre",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0183": {
+      "navn": "Ishøj",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0187": {
+      "navn": "Vallensbæk",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0185": {
+      "navn": "Tårnby",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0155": {
+      "navn": "Dragør",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0265": {
+      "navn": "Roskilde",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0253": {
+      "navn": "Greve",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0269": {
+      "navn": "Solrød",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0259": {
+      "navn": "Køge",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0350": {
+      "navn": "Lejre",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0147": {
+      "navn": "Frederiksberg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0101": {
+      "navn": "København",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0400": {
+      "navn": "Bornholm",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0320": {
+      "navn": "Faxe",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0376": {
+      "navn": "Guldborgsund",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0316": {
+      "navn": "Holbæk",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0326": {
+      "navn": "Kalundborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0360": {
+      "navn": "Lolland",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0370": {
+      "navn": "Næstved",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0306": {
+      "navn": "Odsherred",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0329": {
+      "navn": "Ringsted",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0330": {
+      "navn": "Slagelse",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0340": {
+      "navn": "Sorø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0336": {
+      "navn": "Stevns",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0390": {
+      "navn": "Vordingborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0420": {
+      "navn": "Assens",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0430": {
+      "navn": "Faaborg-Midtfyn",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0440": {
+      "navn": "Kerteminde",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0482": {
+      "navn": "Langeland",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0410": {
+      "navn": "Middelfart",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0480": {
+      "navn": "Nordfyns",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0450": {
+      "navn": "Nyborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0461": {
+      "navn": "Odense",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0479": {
+      "navn": "Svendborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0492": {
+      "navn": "Ærø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0530": {
+      "navn": "Billund",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0561": {
+      "navn": "Esbjerg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0563": {
+      "navn": "Fanø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0607": {
+      "navn": "Fredericia",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0510": {
+      "navn": "Haderslev",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0621": {
+      "navn": "Kolding",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0540": {
+      "navn": "Sønderborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0550": {
+      "navn": "Tønder",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0573": {
+      "navn": "Varde",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0575": {
+      "navn": "Vejen",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0630": {
+      "navn": "Vejle",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0580": {
+      "navn": "Aabenraa",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0710": {
+      "navn": "Favrskov",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0766": {
+      "navn": "Hedensted",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0615": {
+      "navn": "Horsens",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0707": {
+      "navn": "Norddjurs",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0727": {
+      "navn": "Odder",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0730": {
+      "navn": "Randers",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0741": {
+      "navn": "Samsø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0740": {
+      "navn": "Silkeborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0746": {
+      "navn": "Skanderborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0706": {
+      "navn": "Syddjurs",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0751": {
+      "navn": "Aarhus",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0657": {
+      "navn": "Herning",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0661": {
+      "navn": "Holstebro",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0756": {
+      "navn": "Ikast-Brande",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0665": {
+      "navn": "Lemvig",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0760": {
+      "navn": "Ringkøbing-Skjern",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0779": {
+      "navn": "Skive",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0671": {
+      "navn": "Struer",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0791": {
+      "navn": "Viborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0810": {
+      "navn": "Brønderslev",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0813": {
+      "navn": "Frederikshavn",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0860": {
+      "navn": "Hjørring",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0849": {
+      "navn": "Jammerbugt",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0825": {
+      "navn": "Læsø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0846": {
+      "navn": "Mariagerfjord",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0773": {
+      "navn": "Morsø",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0840": {
+      "navn": "Rebild",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0787": {
+      "navn": "Thisted",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0820": {
+      "navn": "Vesthimmerlands",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    },
+    "0851": {
+      "navn": "Aalborg",
+      "gratis": true,
+      "aktiv": true,
+      "kontakt_byggesag": null,
+      "bevaringsplaner": [],
+      "planbetegnelser": {
+        "BYPL_": "Byplanvedtægt nr."
+      }
+    }
+  },
+  "_kommentar_felter": "Pr. kommune: kontakt_byggesag (e-mail til forhåndsdialog i rapporten), bevaringsplaner (lokalplaner med en adresseliste over bevaringsværdige bygninger: plan, navn, pdf, liste_ord = ord på siderne med listen, tillaeg = tekst om tillæg, udtaget = adresser taget ud igen). Uden bevaringsplaner bruges kun FBB (fredninger, hele landet) og kunden henvises til kommunen. planbetegnelser: præfiks for plannumre i Plandata -> læsbart navn (fx \"BYPL_\": \"Byplanvedtægt nr.\")."
+}

@@ -1,0 +1,104 @@
+# Beregning af byggeret pr. kommune (beregn.py) – kører efter den daglige hentning og lægger pakker i releasen
+# "beregnet". Beregningskoden er ikke offentlig: den pakkes ud fra kerne.enc med KERNE_NOEGLE og kører aldrig på pull requests.
+name: Daglig beregning
+
+on:
+  workflow_run:
+    workflows: ["Daglig hentning"]
+    types: [completed]
+  schedule:
+    - cron: "30 4 * * *"     # sikkerhed: hvis hentningen ikke startede beregningen
+  workflow_dispatch:
+    inputs:
+      kommuner:
+        description: "Bestemte kommunekoder (mellemrum imellem) – tom = automatisk plan"
+        required: false
+      alle:
+        description: "Beregn alle kommuner igen"
+        type: boolean
+        default: false
+      registre:
+        description: "Hent også offentlige registre for de valgte kommuner (ca. 30 min pr. kommune)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: beregn
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      antal: ${{ steps.p.outputs.antal }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Pak beregningen ud
+        env:
+          KERNE_NOEGLE: ${{ secrets.KERNE_NOEGLE }}
+        run: python3 kerne.py
+      - id: p
+        name: Vælg kommuner
+        run: |
+          if [ -n "${{ github.event.inputs.kommuner }}" ]; then
+            python3 -c "import json,sys; k=sys.argv[1].split(); r=sys.argv[2]=='true'; print('matrix='+json.dumps({'include':[{'kode':x,'registre':r} for x in k]})); print(f'antal={len(k)}')" "${{ github.event.inputs.kommuner }}" "${{ github.event.inputs.registre }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.inputs.alle }}" = "true" ]; then
+            uv run --frozen python beregn.py plan --alle
+          else
+            uv run --frozen python beregn.py plan
+          fi
+
+  beregn:
+    needs: plan
+    if: needs.plan.outputs.antal != '0'
+    runs-on: ubuntu-latest    # offentlige repoer: 4 kerner og 16 GB – nok til de største kommuner
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.kode }}${{ matrix.registre && ' + registre' || '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Pak beregningen ud
+        env:
+          KERNE_NOEGLE: ${{ secrets.KERNE_NOEGLE }}
+        run: python3 kerne.py
+      - name: Beregn
+        run: uv run --frozen python beregn.py koer --kommune ${{ matrix.kode }} ${{ matrix.registre && '--registre' || '' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: b-${{ matrix.kode }}
+          path: ud/b-${{ matrix.kode }}.*
+          retention-days: 2
+          compression-level: 0
+
+  udgiv:
+    needs: [plan, beregn]
+    if: always() && needs.plan.outputs.antal != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Pak beregningen ud
+        env:
+          KERNE_NOEGLE: ${{ secrets.KERNE_NOEGLE }}
+        run: python3 kerne.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: ud
+          pattern: b-*
+      - name: Læg nye pakker op
+        run: uv run --frozen python beregn.py udgiv
