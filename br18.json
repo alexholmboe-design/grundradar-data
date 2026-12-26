@@ -61,7 +61,7 @@
       "emne": "Tæt på skel",
       "paragraf": "§ 181",
       "side": "byggeret",
-      "tekst": "Nærmere skel end 2,5 m: højst 2,5 m høj inden for 2,5 m fra skel og vej, højst 12 m samlet langs hvert naboskel, og ingen vinduer eller døre mod naboen."
+      "tekst": "Nærmere skel end 2,5 m: højst 2,5 m høj inden for 2,5 m fra skel og vej, siderne mod skel højst 12 m i alt for alle småbygninger på grunden, og ingen vinduer eller døre mod naboen."
     },
     {
       "emne": "Tæller det med i etagearealet?",
@@ -76,7 +76,7 @@
       "tekst": "Ombygninger uden byggetilladelse må ikke gøre etagearealet større. En tilbygning, der giver flere m², kræver derfor som udgangspunkt byggetilladelse."
     }
   ],
-  "lokalplan_note": "Lokalplanen og tinglyste servitutter kan have strengere regler end bygningsreglementet – tjek altid dem og spørg kommunen.",
+  "lokalplan_note": "Lokalplanen og tinglyste servitutter kan have strengere regler end bygningsreglementet – tjek altid dem og spørg kommunen. Er planen ældre, skal etagearealet regnes efter de regler, der gjaldt, da planen blev vedtaget.",
   "ikke_fundet": [
     "En udtrykkelig regel i BR18 om, at lokalplanen går forud (står ikke i de læste afsnit)",
     "Krav om anmeldelse af småbygninger",
