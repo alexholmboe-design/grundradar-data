@@ -5,8 +5,8 @@
   uv run python beregn.py udgiv                         # læg nye pakker op og opdatér manifest.json (én skribent)
 
 En kommune beregnes igen, når dens rådata har ændret sig (fingeraftrykket "indhold" i raadata/manifest.json), eller
-når beregningskoden er ændret (KODE_VERSION – sha256 af scripts og regelfiler). Hørsholm (0223) beregnes af
-grundradar.dk selv.
+når beregningskoden er ændret (KODE_VERSION – sha256 af scripts og regelfiler), eller når pakken i releasen ikke passer
+med manifestet (en afbrudt oplægning). Alle 98 kommuner beregnes ens (Hørsholm også, fra 27/12-2026).
 
 Pakken b-<kode>.tgz har samme indhold som grundradar.dk's byggesæt: web/data/<kode>/ (det, siden viser) og
 data/kommuner/<kode>/{ejendomme.gpkg, registre.csv, registre_status.json}. Ingen navne på ejere.
@@ -36,30 +36,36 @@ UD = ROD / "ud"
 TAG, RAA_TAG = "beregnet", "raadata"
 REPO = os.environ.get("GITHUB_REPOSITORY", "alexholmboe-design/grundradar-data")
 KOMMUNER = json.loads((ROD / "kommuner.json").read_text(encoding="utf-8"))["kommuner"]
-STANDARD = "0223"   # Hørsholm beregnes af grundradar.dk (data ligger dér direkte i data/)
+STANDARD = "0223"   # Hørsholms filer ligger direkte i data/ og web/data/ (kommune.py) – i pakkerne som alle andres
 TRIN = ["05_beregn.py", "06_top50.py", "08_eksport_web.py"]
 KIT = ("ejendomme.gpkg", "registre.csv", "registre_status.json")
 # Filer, hvis indhold afgør resultatet – ændres én af dem, beregnes alle kommuner igen
 KODE = ["05_beregn.py", "05b_registre.py", "06_top50.py", "08_eksport_web.py", "faelles_regler.py", "grundanalyse.py",
-        "simulator_data.py", "opslag.py", "kommune.py", "br18.json", "beregner.json", "bbr_tjek.json", "kommuner.json"]
+        "simulator_data.py", "byggegrund.py", "opslag.py", "kommune.py", "br18.json", "beregner.json", "bbr_tjek.json", "kommuner.json"]
 FALD_GRAENSE = 0.05
 REGISTRE_PR_DAG = int(os.environ.get("BEREGN_REGISTRE_PR_DAG", "6"))   # offentlige registre (ca. 30 min pr. kommune)
 
 
 def kode_version() -> str:
     h = hashlib.sha256()
-    for f in KODE:
+    planer = sorted(p.relative_to(ROD).as_posix() for p in (ROD / "data").glob("**/lokalplan_regler/*.json"))   # læste lokalplaner
+    for f in KODE + planer:
         h.update(f.encode())
         h.update((ROD / f).read_bytes())
     return h.hexdigest()[:16]
 
 
 def data(kode: str) -> Path:
-    return ROD / "data" / "kommuner" / kode
+    return ROD / "data" if kode == STANDARD else ROD / "data" / "kommuner" / kode
 
 
 def web(kode: str) -> Path:
-    return ROD / "web" / "data" / kode
+    return ROD / "web" / "data" if kode == STANDARD else ROD / "web" / "data" / kode
+
+
+def lokal(navn: str) -> str:
+    """Sti i en pakke → sti her. I pakkerne hedder alle kommuner det samme; på disken ligger standardkommunen øverst."""
+    return navn.replace(f"web/data/{STANDARD}/", "web/data/", 1).replace(f"data/kommuner/{STANDARD}/", "data/", 1)
 
 
 # ------------------------------------------------------------------ release
@@ -94,8 +100,8 @@ def hent_fil(tag: str, navn: str, sha: str | None = None) -> bytes | None:
     raise SystemExit(f"Kunne ikke hente {tag}/{navn}")
 
 
-def gh(*args: str, timeout: int = 1800) -> subprocess.CompletedProcess:
-    return subprocess.run(["gh", *args, "-R", REPO], cwd=ROD, text=True, capture_output=True, timeout=timeout)
+def gh(*args: str, timeout: int = 1800, repo: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args, *(["-R", REPO] if repo else [])], cwd=ROD, text=True, capture_output=True, timeout=timeout)
 
 
 def pak_ud(b: bytes, tilladt: tuple[str, ...]) -> list[str]:
@@ -115,6 +121,20 @@ def pak_ud(b: bytes, tilladt: tuple[str, ...]) -> list[str]:
     return navne
 
 
+def odelagte(bm: dict) -> set[str]:
+    """Kommuner, hvis pakke i releasen ikke passer med manifestet (fx når en oplægning blev afbrudt) – beregnes igen."""
+    r = gh("api", f"repos/{REPO}/releases/tags/{TAG}", "--jq", ".id", timeout=120, repo=False)
+    if r.returncode:
+        return set()
+    r = gh("api", "--paginate", f"repos/{REPO}/releases/{r.stdout.strip()}/assets?per_page=100", "--jq",
+           '.[]|[.name,.digest]|@tsv', timeout=300, repo=False)
+    if r.returncode:
+        return set()
+    aktiver = dict(x.split("\t") for x in r.stdout.splitlines() if x.count("\t") == 1)
+    return {n[2:6] for n, v in bm.items() if n.startswith("b-") and
+            (n not in aktiver or (aktiver[n].startswith("sha256:") and aktiver[n] != f"sha256:{v['sha256']}"))}
+
+
 # ------------------------------------------------------------------ plan
 def registre_dato(post: dict | None) -> str:
     return (post or {}).get("registre", "") or "2000-01-01"
@@ -122,17 +142,19 @@ def registre_dato(post: dict | None) -> str:
 
 def cmd_plan(a) -> None:
     raa, bm, kv = manifest(RAA_TAG), manifest(TAG), kode_version()
-    valgt = []
+    valgt, skaeve = [], odelagte(bm)
+    if skaeve:
+        print("Pakken passer ikke med manifestet – beregnes igen:", " ".join(sorted(skaeve)))
     for k in sorted(KOMMUNER):
         r = raa.get(f"r-{k}.tgz")
-        if k == STANDARD or not r:
+        if not r:
             continue
         b = bm.get(f"b-{k}.tgz")
-        if a.alle or not b or b.get("raa_indhold") != r.get("indhold") or b.get("kode") != kv:
+        if a.alle or not b or k in skaeve or b.get("raa_indhold") != r.get("indhold") or b.get("kode") != kv:
             valgt.append(k)
     # Offentlige registre (fredning, natur, jordforurening …) for de længst ventende – højst REGISTRE_PR_DAG
     uge = (date.today() - timedelta(days=7)).isoformat()   # højst én gang om ugen pr. kommune
-    reg = sorted((k for k in KOMMUNER if k != STANDARD and f"r-{k}.tgz" in raa
+    reg = sorted((k for k in KOMMUNER if f"r-{k}.tgz" in raa
                   and registre_dato(bm.get(f"b-{k}.tgz")) < uge),
                  key=lambda k: (registre_dato(bm.get(f"b-{k}.tgz")), k))[:REGISTRE_PR_DAG]
     valgt = sorted(set(valgt) | set(reg))
@@ -156,7 +178,7 @@ def boliger(kode: str) -> int:
 
 def pak(kode: str) -> tuple[bytes, str]:
     filer = [(p, f"web/data/{kode}/{p.relative_to(web(kode)).as_posix()}") for p in sorted(web(kode).rglob("*"))
-             if p.is_file()]
+             if p.is_file() and not (kode == STANDARD and p.relative_to(web(kode)).parts[0].isdigit())]
     filer += [(data(kode) / n, f"data/kommuner/{kode}/{n}") for n in KIT if (data(kode) / n).exists()]
     buf = io.BytesIO()
     with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0, compresslevel=6) as gz, tarfile.open(fileobj=gz, mode="w") as t:
@@ -177,11 +199,13 @@ def cmd_koer(a) -> int:
     if not r:
         print(f"✗ Ingen rådata for {kode}")
         return 1
-    pak_ud(hent_fil(RAA_TAG, f"r-{kode}.tgz", r["sha256"]), (f"data/kommuner/{kode}/",))
+    pak_ud(hent_fil(RAA_TAG, f"r-{kode}.tgz", r["sha256"]), (f"{data(kode).relative_to(ROD).as_posix()}/",))
     gammel = bm.get(f"b-{kode}.tgz") or {}
     # Registre: fra sidste pakke – eller fra startpakken registre.tgz (første gang)
     if gammel:
-        b = hent_fil(TAG, f"b-{kode}.tgz", gammel["sha256"])
+        # Kun registrene bruges herfra. Passer pakken ikke med manifestet (afbrudt oplægning), er den stadig hel – brug den
+        b = hent_fil(TAG, f"b-{kode}.tgz")
+    if gammel and b:
         with tarfile.open(fileobj=io.BytesIO(b), mode="r:gz") as t:
             for n in ("registre.csv", "registre_status.json"):
                 try:
@@ -244,7 +268,7 @@ def cmd_udgiv(a) -> int:
                "--notes", "Byggeret pr. kommune, beregnet ud fra releasen raadata. Lægges op automatisk af beregn.py.")
         if r.returncode:
             raise SystemExit(r.stderr)
-    lagt_op = 0
+    lagt_op, mf = 0, UD / "manifest.json"
     for navn, post in poster.items():
         fil = next(UD.rglob(f"{navn}.tgz"), None)
         if fil is None or hashlib.sha256(fil.read_bytes()).hexdigest() != post["sha256"]:
@@ -264,7 +288,9 @@ def cmd_udgiv(a) -> int:
             continue
         lagt_op += 1
         m[f"{navn}.tgz"] = post
-    mf = UD / "manifest.json"
+        if lagt_op % 10 == 0:   # afbrydes oplægningen, er højst de sidste 10 pakker foran manifestet (plan beregner dem igen)
+            mf.write_text(json.dumps(m, indent=1, sort_keys=True))
+            gh("release", "upload", TAG, str(mf), "--clobber")
     mf.write_text(json.dumps(m, indent=1, sort_keys=True))
     r = gh("release", "upload", TAG, str(mf), "--clobber")
     if r.returncode:
@@ -283,7 +309,7 @@ def main() -> int:
     q.add_argument("--registre", action="store_true", help="hent også offentlige registre (ca. 30 min)")
     s.add_parser("udgiv")
     a = p.parse_args()
-    if a.cmd == "koer" and (a.kommune not in KOMMUNER or a.kommune == STANDARD):
+    if a.cmd == "koer" and a.kommune not in KOMMUNER:
         raise SystemExit(f"Kommune {a.kommune} beregnes ikke her")
     return {"plan": cmd_plan, "koer": cmd_koer, "udgiv": cmd_udgiv}[a.cmd](a) or 0
 

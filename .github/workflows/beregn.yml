@@ -45,6 +45,8 @@ jobs:
         run: python3 kerne.py
       - id: p
         name: Vælg kommuner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # kun til at læse releasens liste over pakker
         run: |
           if [ -n "${{ github.event.inputs.kommuner }}" ]; then
             python3 -c "import json,sys; k=sys.argv[1].split(); r=sys.argv[2]=='true'; print('matrix='+json.dumps({'include':[{'kode':x,'registre':r} for x in k]})); print(f'antal={len(k)}')" "${{ github.event.inputs.kommuner }}" "${{ github.event.inputs.registre }}" >> "$GITHUB_OUTPUT"
