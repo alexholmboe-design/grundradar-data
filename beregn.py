@@ -222,6 +222,10 @@ def cmd_koer(a) -> int:
                     continue
                 (data(kode) / n).write_bytes(t.extractfile(m).read())
     reg_ok = True
+    har_registre = (data(kode) / "registre.csv").exists()
+    if not har_registre and not a.registre:   # aldrig en pakke uden fund i registrene (første gang for en kommune)
+        print("  Ingen registre fra før – de hentes nu")
+        a.registre = True
     trin = (["05b_registre.py"] if a.registre else []) + TRIN
     env = {**os.environ, "KOMMUNE": kode, "BEREGN_OFFENTLIG": "1"}
     for s in trin:
@@ -230,7 +234,7 @@ def cmd_koer(a) -> int:
         p = subprocess.run([sys.executable, s], cwd=ROD, env=env)
         print(f"  ⏱ {(time.time() - t) / 60:.1f} min", flush=True)
         if p.returncode:
-            if s == "05b_registre.py":   # registrene er en tilføjelse – beregn med de gamle, prøv igen en anden dag
+            if s == "05b_registre.py" and har_registre:   # registrene er en tilføjelse – beregn med de gamle, prøv igen en anden dag
                 print("  registrene kunne ikke hentes – de gamle bruges")
                 reg_ok = False
                 continue
