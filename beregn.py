@@ -43,7 +43,7 @@ KIT = ("ejendomme.gpkg", "registre.csv", "registre_status.json")
 KODE = ["05_beregn.py", "05b_registre.py", "06_top50.py", "08_eksport_web.py", "faelles_regler.py", "grundanalyse.py",
         "simulator_data.py", "byggegrund.py", "opslag.py", "kommune.py", "br18.json", "beregner.json", "bbr_tjek.json", "kommuner.json"]
 FALD_GRAENSE = 0.05
-REGISTRE_PR_DAG = int(os.environ.get("BEREGN_REGISTRE_PR_DAG", "6"))   # offentlige registre (ca. 30 min pr. kommune)
+REGISTRE_PR_DAG = int(os.environ.get("BEREGN_REGISTRE_PR_DAG", "12"))   # offentlige registre (ca. 30 min pr. kommune)
 
 
 def kode_version() -> str:
@@ -153,9 +153,9 @@ def cmd_plan(a) -> None:
         if a.alle or not b or k in skaeve or b.get("raa_indhold") != r.get("indhold") or b.get("kode") != kv:
             valgt.append(k)
     # Offentlige registre (fredning, natur, jordforurening …) for de længst ventende – højst REGISTRE_PR_DAG
-    uge = (date.today() - timedelta(days=7)).isoformat()   # højst én gang om ugen pr. kommune
+    gammelt = (date.today() - timedelta(days=30)).isoformat()   # højst én gang om måneden pr. kommune
     reg = sorted((k for k in KOMMUNER if f"r-{k}.tgz" in raa
-                  and registre_dato(bm.get(f"b-{k}.tgz")) < uge),
+                  and registre_dato(bm.get(f"b-{k}.tgz")) < gammelt),
                  key=lambda k: (registre_dato(bm.get(f"b-{k}.tgz")), k))[:REGISTRE_PR_DAG]
     valgt = sorted(set(valgt) | set(reg))
     # Store kommuner først – de tager længst
@@ -189,6 +189,15 @@ def pak(kode: str) -> tuple[bytes, str]:
             t.addfile(ti, io.BytesIO(b))
     b = buf.getvalue()
     return b, hashlib.sha256(b).hexdigest()
+
+
+def faerre_registre(foer: bytes | None, nu: bytes) -> list[str]:
+    """Registre, der var tjekket sidst, men ikke svarede nu."""
+    try:
+        gl, ny = (json.loads(x or b"{}").get("tjekket") or {} for x in (foer, nu))
+    except ValueError:
+        return []
+    return [k for k, v in gl.items() if v and not ny.get(k)]
 
 
 def cmd_koer(a) -> int:
@@ -226,7 +235,11 @@ def cmd_koer(a) -> int:
     if not har_registre and not a.registre:   # aldrig en pakke uden fund i registrene (første gang for en kommune)
         print("  Ingen registre fra før – de hentes nu")
         a.registre = True
-    trin = (["05b_registre.py"] if a.registre else []) + TRIN
+    # Registrene slås op for de ejendomme, 05_beregn.py lige har fundet – derfor først bagefter (før 27/12-2026 kørte de
+    # forrest, fejlede hver gang og blev aldrig fornyet)
+    trin = [TRIN[0], *(["05b_registre.py"] if a.registre else []), *TRIN[1:]]
+    reg_filer = [data(kode) / n for n in ("registre.csv", "registre_status.json")]
+    reg_foer = {f: f.read_bytes() for f in reg_filer if f.exists()}
     env = {**os.environ, "KOMMUNE": kode, "BEREGN_OFFENTLIG": "1"}
     for s in trin:
         t = time.time()
@@ -237,9 +250,16 @@ def cmd_koer(a) -> int:
             if s == "05b_registre.py" and har_registre:   # registrene er en tilføjelse – beregn med de gamle, prøv igen en anden dag
                 print("  registrene kunne ikke hentes – de gamle bruges")
                 reg_ok = False
+                for f, b in reg_foer.items():
+                    f.write_bytes(b)
                 continue
             print(f"✗ {s} fejlede (exit {p.returncode}) – den gamle pakke beholdes")
             return 1
+        if s == "05b_registre.py" and har_registre and (tabt := faerre_registre(reg_foer.get(reg_filer[1]), reg_filer[1].read_bytes())):
+            print(f"  {', '.join(tabt)} svarede ikke – de gamle registre beholdes, og der prøves igen i morgen")
+            reg_ok = False
+            for f, b in reg_foer.items():
+                f.write_bytes(b)
     n, gl = boliger(kode), gammel.get("boliger") or 0
     if n == 0:
         print("✗ 0 boliger – noget er galt; den gamle pakke beholdes")
