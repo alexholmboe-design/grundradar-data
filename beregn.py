@@ -43,6 +43,7 @@ KIT = ("ejendomme.gpkg", "registre.csv", "registre_status.json")
 KODE = ["05_beregn.py", "05b_registre.py", "06_top50.py", "08_eksport_web.py", "faelles_regler.py", "grundanalyse.py",
         "simulator_data.py", "byggegrund.py", "opslag.py", "kommune.py", "br18.json", "beregner.json", "bbr_tjek.json", "kommuner.json"]
 FALD_GRAENSE = 0.05
+REGISTRE_MIN = int(os.environ.get("BEREGN_REGISTRE_MIN", "320"))   # så længe må registrene tage; ellers bruges de gamle, og byen beregnes alligevel
 REGISTRE_PR_DAG = int(os.environ.get("BEREGN_REGISTRE_PR_DAG", "12"))   # offentlige registre (ca. 30 min pr. kommune)
 
 
@@ -244,7 +245,12 @@ def cmd_koer(a) -> int:
     for s in trin:
         t = time.time()
         print(f"\n▶ {s} (kommune {kode}) · {time.strftime('%H:%M')}", flush=True)
-        p = subprocess.run([sys.executable, s], cwd=ROD, env=env)
+        try:
+            p = subprocess.run([sys.executable, s], cwd=ROD, env=env,
+                               timeout=REGISTRE_MIN * 60 if s == "05b_registre.py" and har_registre else None)
+        except subprocess.TimeoutExpired:
+            print(f"  stoppet efter {REGISTRE_MIN} min.")
+            p = subprocess.CompletedProcess([s], 1)
         print(f"  ⏱ {(time.time() - t) / 60:.1f} min", flush=True)
         if p.returncode:
             if s == "05b_registre.py" and har_registre:   # registrene er en tilføjelse – beregn med de gamle, prøv igen en anden dag

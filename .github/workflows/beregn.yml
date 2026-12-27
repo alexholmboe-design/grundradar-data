@@ -60,7 +60,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.antal != '0'
     runs-on: ubuntu-latest    # offentlige repoer: 4 kerner og 16 GB – nok til de største kommuner
-    timeout-minutes: 240
+    timeout-minutes: 355     # GitHubs loft er 360. København brugte 236 min. med registre 27/12-2026
     strategy:
       fail-fast: false
       max-parallel: 10
